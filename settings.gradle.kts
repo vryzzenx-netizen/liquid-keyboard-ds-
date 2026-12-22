@@ -1,6 +1,6 @@
 pluginManagement {
     repositories {
-        google()
+        google() // Обязательно для плагинов Android
         mavenCentral()
         gradlePluginPortal()
     }
