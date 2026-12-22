@@ -1,8 +1,8 @@
 package com.example.liquidkeyboard
 
 import android.inputmethodservice.InputMethodService
+import android.view.KeyEvent
 import android.view.View
-import android.view.ViewGroup
 
 class KeyboardService : InputMethodService() {
 
@@ -12,13 +12,20 @@ class KeyboardService : InputMethodService() {
         keyboardView = KeyboardView(this)
         keyboardView.setKeyboardListener(object : KeyboardView.KeyboardListener {
             override fun onKey(text: String) {
-                currentInputConnection.commitText(text, 1)
+                currentInputConnection?.commitText(text, 1)
             }
+
             override fun onDelete() {
-                currentInputConnection.deleteSurroundingText(1, 0)
+                currentInputConnection?.deleteSurroundingText(1, 0)
             }
+
             override fun onEnter() {
-                currentInputConnection.sendKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_ENTER))
+                currentInputConnection?.sendKeyEvent(
+                    KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER)
+                )
+                currentInputConnection?.sendKeyEvent(
+                    KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER)
+                )
             }
         })
         return keyboardView
